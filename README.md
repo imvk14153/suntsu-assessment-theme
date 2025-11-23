@@ -30,7 +30,8 @@ You should now see a fully designed and functional homepage with all sections im
 Below are the key theme files that were modified:
 
 ### **1. `front-page.php`**
-- Built hero section  
+- Built hero section
+- Added an inline `<style>` block to dynamically load the hero background image using `get_template_directory_uri()`, ensuring the image path remains valid even when the theme folder name changes (e.g., GitHub ZIP downloads adding `-main`).  
 - Added anchor link (Browse Products Button) to Product Highlights  
 - Implemented Feature Cards
     - Feature cards intentionally show either 3 cards in a row or 1 card in a row, avoiding auto-fit/auto-fill for consistent UX
