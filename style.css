@@ -1,0 +1,14 @@
+/*
+Theme Name: Suntsu Assessment Theme
+Author: Suntsu Electronics
+Description: Lightweight starter theme for Suntsu take-home assessment.
+Version: 1.0
+License: GNU General Public License v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: suntsu-assessment
+*/
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}

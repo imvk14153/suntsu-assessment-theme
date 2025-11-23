@@ -1,0 +1,471 @@
+/* ======================================================
+   GLOBAL VARIABLES
+   ====================================================== */
+
+:root {
+  /* Colors */
+  --c-primary: #003366;
+  --c-border-footer: #e5e5e5;
+  --c-white: #ffffff;
+  --c-text-dark: #333;
+  --c-hero-border: #e3e3e3;
+  --c-bg-light: #f6f6f6;
+  --c-bg-lighter: #efefef;
+  --c-accent: #0b2d52;
+  --c-text-muted: #334;
+  --c-border: #e2e2e2;
+  --c-text-gray: #4f4f4f;
+  --c-bg-highlight: #f3f4f6;
+  --c-border-table: #e2e8f0;
+  --c-text-secondary: #667085;
+  --c-text-tertiary: #334155;
+  --c-select-border: #ccc;
+  --c-border-light: #ddd;
+  --c-row-alt: #fafafa;
+
+  /* Shadows */
+  --sh-soft: rgba(0,0,0,0.07);
+  --sh-medium: rgba(0,0,0,0.12);
+  --sh-strong: rgba(0,0,0,0.10);
+  --sh-card: rgba(0,0,0,0.05);
+
+  /* Fonts */
+   --font-main: 'Montserrat', sans-serif;
+
+  /* Sizes & Radius */
+  --radius-md: 8px;
+  --radius-lg: 10px;
+
+  /* Transitions */
+  --t-card: box-shadow 0.2s ease, transform 0.2s ease;
+  --t-cta: all 0.25s ease;
+
+  /* Shared spacing */
+  --section-padding: 3rem 0;
+}
+
+/* Basic layout helpers */
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body {
+  margin: 0;
+  overflow-x: hidden;
+  font-family: var(--font-main);
+}
+
+.container {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 999;
+  background: var(--c-primary);
+  border-bottom: 1px solid var(--c-border-footer);
+  padding: 0.75rem 2rem;
+}
+
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.site-header__logo {
+  font-weight: 600;
+  text-decoration: none;
+  font-family: var(--font-main);
+  color: var(--c-white);
+  font-size: 1.1rem;
+}
+
+.site-header__menu {
+  list-style: none;
+  display: flex;
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+}
+
+.site-header__menu a {
+  text-decoration: none;
+  color: var(--c-text-dark);
+}
+
+.site-main {
+  min-height: 60vh;
+}
+
+.site-footer {
+  width: 100%;
+  padding: 1rem 2rem;
+  background: var(--c-primary);
+  color: var(--c-white);
+  text-align: right;
+  font-family: var(--font-main);
+  font-size: 0.85rem;
+  letter-spacing: 0.3px;
+  box-sizing: border-box;
+}
+
+.site-footer__inner p {
+  margin: 0;
+}
+
+.site-footer__inner {
+  max-width: none;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+.suntsu-feature-grid {
+  padding: var(--section-padding);
+}
+
+.suntsu-product-highlights {
+  padding: var(--section-padding);
+}
+
+/* ================================
+   VR: Hero Section Styling
+   ================================ */
+
+.suntsu-hero {
+  padding: 7rem 1rem 6rem;
+  text-align: center;
+  border-bottom: 1px solid var(--c-hero-border);
+  animation: fadeHero 0.6s ease-out;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+@keyframes fadeHero {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@media (min-width: 1024px) {
+  .suntsu-hero {
+    padding: 9rem 1rem 7rem;
+  }
+}
+
+.suntsu-hero__title {
+  font-size: 3rem;
+  line-height: 1.2;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  color: var(--c-accent);
+  font-family: var(--font-main);
+  letter-spacing: -0.5px;
+}
+
+@media (max-width: 768px) {
+  .suntsu-hero__title {
+    font-size: 2rem;
+  }
+}
+
+.suntsu-hero__subtitle {
+  font-size: 1.25rem;
+  color: var(--c-text-muted);
+  max-width: 780px;
+  margin: 0.5rem auto 2.5rem;
+  line-height: 1.6;
+  font-family: var(--font-main);
+}
+
+.suntsu-hero__cta {
+  background: var(--c-accent);
+  color: var(--c-white);
+  padding: 1rem 2.4rem;
+  border-radius: var(--radius-md);
+  display: inline-block;
+  font-weight: 600;
+  font-size: 1.05rem;
+  text-decoration: none;
+  transition: var(--t-cta);
+  font-family: var(--font-main);
+  box-shadow: 0 4px 12px var(--sh-soft);
+}
+
+.suntsu-hero__cta:hover {
+  background: #004f7a;
+  transform: translateY(-3px);
+  box-shadow: 0 6px 16px var(--sh-medium);
+}
+
+/* ================================
+   VR: Feature Grid Styling
+   ================================ */
+
+.feature-grid {
+  display: grid;
+  gap: 2.5rem;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+@media (max-width: 768px) {
+  .feature-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.feature-card {
+  padding: 2.2rem;
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-lg);
+  text-align: center;
+  background: var(--c-white);
+  transition: var(--t-card);
+}
+
+.feature-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0px 4px 12px var(--sh-soft);
+}
+
+.feature-card__title {
+  font-family: var(--font-main);
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--c-accent);
+  margin-bottom: 0.75rem;
+  letter-spacing: 0.2px;
+}
+
+.feature-card__text {
+  font-family: var(--font-main);
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--c-text-gray);
+  margin: 0 auto;
+  max-width: 360px;
+}
+
+/* ================================
+   VR: Product Highlights Styling
+   ================================ */
+
+.product-highlights__title {
+  margin-top: auto;
+  text-align: center;
+  font-size: 2.25rem;
+  margin-bottom: 2.5rem;
+  font-weight: 700;
+  font-family: var(--font-main);
+  color: var(--c-accent);
+  letter-spacing: 0.5px;
+}
+
+#product-highlights {
+  background: var(--c-bg-highlight);
+  padding: 4rem 0;
+}
+
+.product-highlights-grid {
+  display: grid;
+  gap: 2.5rem;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+@media (max-width: 900px) {
+  .product-highlights-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .product-highlights-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.product-card {
+  background: var(--c-white);
+  border: 1px solid var(--c-border-table);
+  padding: 1.75rem;
+  border-radius: var(--radius-md);
+  text-align: center;
+  transition: var(--t-card);
+}
+
+.product-card:hover {
+  box-shadow: 0px 8px 22px var(--sh-strong);
+  transform: translateY(-6px);
+}
+
+.product-card__name {
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin-bottom: 0.6rem;
+  color: var(--c-accent);
+  font-family: var(--font-main);
+}
+
+.product-card__category {
+  font-size: 1rem;
+  color: var(--c-text-secondary);
+  margin-bottom: 0.4rem;
+}
+
+.product-card__code {
+  font-size: 0.95rem;
+  color: var(--c-text-tertiary);
+  font-weight: 500;
+}
+
+/* ============================
+   VR: Category Dropdown Styling
+   ============================ */
+
+.suntsu-category-filter {
+  margin: 2rem 0 1rem;
+  font-family: var(--font-main);
+  font-size: 1rem;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.suntsu-category-filter label {
+  color: var(--c-accent);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.suntsu-category-filter select {
+  font-family: var(--font-main);
+  font-size: 1rem;
+  padding: 0.45rem 0.75rem;
+  border: 1px solid var(--c-select-border);
+  border-radius: 4px;
+  color: var(--c-text-dark);
+  background: var(--c-white);
+  cursor: pointer;
+}
+
+/* ============================
+   VR: Table Section Heading
+   ============================ */
+
+.suntsu-product-table h2 {
+  font-family: var(--font-main);
+  text-align: center;
+  margin: 2rem 0 1.5rem;
+  font-size: 2rem;          
+  font-weight: 700;
+  color: var(--c-accent);
+  letter-spacing: -0.5px;
+}
+
+/* ================================================
+   VR: Table Styling
+   ================================================ */
+
+.suntsu-product-table {
+  padding: var(--section-padding);
+}
+
+.suntsu-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+  table-layout: fixed;
+  font-family: var(--font-main);
+}
+
+.suntsu-table thead th {
+  background: var(--c-primary);
+  color: var(--c-white);
+  padding: 0.9rem 1rem;
+  font-weight: 600;
+  border: 1px solid var(--c-white);
+  font-size: 0.95rem;
+  letter-spacing: 0.3px;
+}
+
+.suntsu-table td {
+  border: 1px solid var(--c-border-light);
+  padding: 0.75rem 1rem;
+  text-align: left;
+}
+
+.suntsu-table tr:nth-child(even) {
+  background: var(--c-row-alt);
+}
+
+.suntsu-table th:nth-child(3),
+.suntsu-table td:nth-child(3),
+.suntsu-table th:nth-child(4),
+.suntsu-table td:nth-child(4) {
+  width: 15%;
+}
+
+/* ================================================
+   VR: Responsive Table Cards
+   ================================================ */
+
+@media (max-width: 850px) {
+
+  .suntsu-table,
+  .suntsu-table thead,
+  .suntsu-table tbody,
+  .suntsu-table th,
+  .suntsu-table td,
+  .suntsu-table tr {
+    display: block;
+    width: 100%;
+  }
+
+  .suntsu-table thead {
+    display: none;
+  }
+
+  .suntsu-table tr {
+    margin-bottom: 1.25rem;
+    border: 1px solid var(--c-border);
+    padding: 1.25rem 1rem;
+    background: var(--c-white);
+    border-radius: var(--radius-lg);
+    box-shadow: 0 2px 6px var(--sh-card);
+    box-sizing: border-box;
+  }
+
+  .suntsu-table td {
+    border: none;
+    padding: 0.6rem 0;
+    position: relative;
+    font-size: 0.95rem;
+    line-height: 1.4;
+    padding-left: 0.25rem;
+  }
+
+  .suntsu-table td::before {
+    content: attr(data-label);
+    font-weight: 600;
+    color: var(--c-primary);
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    margin-bottom: 0.15rem;
+    display: block;
+    white-space: nowrap;
+  }
+
+  .suntsu-table td:first-child {
+    margin-top: 0.25rem;
+  }
+}
